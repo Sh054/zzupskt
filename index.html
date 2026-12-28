@@ -86,7 +86,7 @@ select{border:1px solid var(--l2);border-radius:var(--r);background:#fff;min-hei
 .tb caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .tb th{font-size:13px;font-weight:500;color:var(--so);text-align:left;padding:8px 12px;border-top:1px solid var(--ink);border-bottom:1px solid var(--li);white-space:nowrap}.tb th button{font-weight:600;color:var(--ink);min-height:28px}.tb th button:hover{text-decoration:underline}.tb th i{font-style:normal;font-size:10px}
 .tb td{padding:10px 12px;border-bottom:1px solid var(--li);vertical-align:middle}.tb tbody tr{cursor:pointer}.tb tbody tr:hover{background:#fffaf0}
-.c-n{width:218px}.c-w{width:74px;text-align:right!important}.c-p{width:108px;text-align:right!important}.c-o{width:74px}.c-r{width:132px}.c-k{width:56px;padding:0 6px!important}
+.c-n{width:218px}.c-w{width:92px;text-align:right!important}.c-p{width:108px;text-align:right!important}.c-o{width:74px}.c-r{width:132px}.c-k{width:56px;padding:0 6px!important}
 td.c-n .nm{display:block;line-height:1.4}td.c-w,td.c-p{font-weight:600}td.c-m{font-size:14px;color:#454138}td.c-m>span:first-child{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}td.c-r,td.c-o{font-size:14px}.ms{display:block;font-size:13px;color:var(--so)}
 .mb{margin-top:32px}.mb h2,.mb summary{font-size:16px;font-weight:700}.mb summary{cursor:pointer;min-height:44px;padding:8px 0}.mb>p{color:var(--so);font-size:14px;margin:2px 0 10px}
 .no{background:var(--pa);border:1px solid var(--li);padding:24px}.no p{margin-bottom:14px}
@@ -95,7 +95,7 @@ td.c-n .nm{display:block;line-height:1.4}td.c-w,td.c-p{font-weight:600}td.c-m{fo
 #sc{position:fixed;inset:0;background:rgba(35,33,29,.38);z-index:40}
 #dw{position:fixed;top:0;right:0;bottom:0;width:min(520px,100vw);background:var(--pa);z-index:41;overflow:auto;padding:0 28px 40px;overscroll-behavior:contain}
 .dh{position:sticky;top:0;background:var(--pa);display:flex;align-items:flex-start;gap:2px;padding:20px 0 12px;margin-right:-12px;z-index:1}.dh>div{flex:1;min-width:0}.dh h2{font-size:24px;line-height:1.3}.dh p{color:var(--so);font-size:14px}.x{width:44px;height:44px;font-size:17px;border-radius:var(--r);flex:none}.x:hover{background:var(--hv)}
-.sum{display:grid;grid-template-columns:repeat(3,1fr);border-top:3px solid var(--ye);border-bottom:1px solid var(--li)}.sum div{padding:12px 0 12px 14px}.sum div:first-child{padding-left:0}.sum div+div{border-left:1px solid var(--li)}.sum dt{font-size:13px;color:var(--so)}.sum dd{font-size:18px;font-weight:700}.sum .un{font-size:15px}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);border-top:3px solid var(--ye);border-bottom:1px solid var(--li)}.sum div{padding:12px 0 12px 14px}.sum div:first-child{padding-left:0}.sum div+div{border-left:1px solid var(--li)}.sum dt{font-size:13px;color:var(--so)}.sum small{display:block;font-size:12px;font-weight:400;color:var(--so)}.sum dd{font-size:18px;font-weight:700}.sum .un{font-size:15px}
 .st{margin:12px 0;font-weight:600}
 .dt{width:100%;border-collapse:collapse;margin-top:20px}.dt th,.dt td{border-top:1px solid var(--li);padding:10px 0;text-align:left;vertical-align:top}.dt th{width:112px;font-weight:500;color:var(--so)}.dt small{display:block;color:var(--so);font-size:13px}
 #dw h3{font-size:16px;margin:28px 0 8px}#dw .act{margin-bottom:8px}.rv li{border-left:3px solid var(--ye);padding:2px 0 2px 12px;margin-bottom:12px}.rv small{display:block;color:var(--so)}#dw h3+.fn{margin:0 0 12px}
@@ -129,7 +129,7 @@ td.c-n .nm{display:block;line-height:1.4}td.c-w,td.c-p{font-weight:600}td.c-m{fo
 }
 @media(max-width:374px){.hero{flex-wrap:wrap}.tb tr{grid-template-columns:62px 92px 92px minmax(0,1fr);padding:11px 10px}.top .in{gap:4px 8px}#bar>.seg button{padding:0}}
 .nt .lnk{min-height:28px}
-@media(min-width:761px) and (max-width:920px){.c-n{width:168px}.c-w{width:68px}.c-p{width:96px}.c-o{width:66px}.c-k{width:50px}.c-r{display:none}.tb td,.tb th{padding-left:8px;padding-right:8px}}
+@media(min-width:761px) and (max-width:920px){.c-n{width:168px}.c-w{width:86px}.c-p{width:96px}.c-o{width:66px}.c-k{width:50px}.c-r{display:none}.tb td,.tb th{padding-left:8px;padding-right:8px}}
 @media(max-width:760px){#dw{width:100%}}
 .mo{margin-top:12px}.mo span{font-weight:400;color:var(--so);margin-left:8px}
 </style>
@@ -166,7 +166,7 @@ var MENU = {
 };
 var PRICE=[['1만원 미만',0,1e4],['1~1.5만원',1e4,1.5e4],['1.5~2만원',1.5e4,2e4],['2~2.5만원',2e4,2.5e4],['2.5~3만원',2.5e4,3e4],['3~4만원',3e4,4e4],['4~5만원',4e4,5e4],['5~7만원',5e4,7e4],['7~10만원',7e4,1e5],['10~15만원',1e5,1.5e5],['15만원 이상',1.5e5,1e12]];
 var WALK=[['5분 미만',0,5],['5~10분',5,10],['10~15분',10,15],['15~20분',15,20],['20~30분',20,30],['30분 이상',30,1e9]];
-var ST=['을지로입구역','종각역','명동역','을지로3가역'], BOOK=['캐치테이블','네이버예약','전화예약','기타'], SEAT=[4,8,10,12,16,20,25], DAYS='월화수목금토일';
+var ST=['을지로입구역','종각역','명동역','을지로3가역'], BOOK=['예약 가능','캐치테이블','네이버예약','전화예약','기타'], SEAT=[4,8,10,12,16,20,25], DAYS='월화수목금토일';
 function fresh(){ return {use:[],st:[],cat:[],menu:[],price:[],walk:[],book:[],seat:'',room:'',nv:'',kk:'',onnuri:false,day:'',time:'',maxW:null,minP:null,maxP:null,nots:[],q:''}; }
 function h(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
 function split(s){ return String(s||'').split(',').map(function(x){return x.trim();}).filter(String); }
@@ -213,8 +213,8 @@ var TEST={
  maxW:function(f){ if(F.maxW===null) return true; var v=num(f['도보분']); return v===null?null:v<=F.maxW; },
  maxP:function(f){ if(F.maxP===null&&F.minP===null) return true; var p=prices(f); return p.length?p.some(function(v){return (F.maxP===null||v<=F.maxP)&&(F.minP===null||v>=F.minP);}):null; },
  nots:function(f){ if(F.nots.length&&!f['분류']&&!f._menu.length) return null; return !F.nots.some(function(n){return f['분류']===n||f._menu.indexOf(n)>=0;}); },
- book:function(f){ if(!F.book.length) return true; return f._book.length?any(f._book,F.book):null; },
- seat:function(f){ if(!F.seat) return true; var v=num(f['단체석최대']); return v===null?null:v>=+F.seat; },
+ book:function(f){ if(!F.book.length) return true; if(f['예약가능']==='불가') return false; if(F.book.indexOf('예약 가능')>=0&&(f['예약가능']==='가능'||f._book.length)) return true; return f._book.length?any(f._book,F.book):null; },
+ seat:function(f){ if(!F.seat) return true; if(f['단체석']==='없음') return false; if(F.seat==='any') return f['단체석']==='있음'||num(f['단체석최대'])?true:null; var v=num(f['단체석최대']); return v===null?null:v>=+F.seat; },
  room:function(f){ if(!F.room) return true; if(f['룸']==='없음') return false; if(f['룸']!=='있음') return null; if(F.room==='any') return true; var v=num(f['룸최대']); return v===null?null:v>=+F.room; },
  nv:function(f){ if(!F.nv) return true; var v=num(f['네이버평점']); return v===null?null:v>=+F.nv; },
  kk:function(f){ if(!F.kk) return true; var v=num(f['카카오평점']); return v===null?null:v>=+F.kk; },
@@ -231,7 +231,7 @@ function run(){
   });
   function key(f){ if(sortBy==='price'){ var p=prices(f); return p.length?Math.min.apply(null,p):1e12; } if(sortBy==='name') return 0; if(sortBy==='nv'||sortBy==='kk'){ var v=num(f[sortBy==='nv'?'네이버평점':'카카오평점']); return v===null?9:-v; } var w=num(f['도보분']); return w===null?1e9:w; }
   function cmp(a,b){ return key(a)-key(b)||a['식당명'].localeCompare(b['식당명'],'ko'); }
-  yes.sort(cmp); function hint(f){ return (F.seat||F.room)&&(f['룸']==='있음'||f['단체석메모'])?0:1; }
+  yes.sort(cmp); function hint(f){ return (F.seat||F.room)&&(f['룸']==='있음'||f['단체석']==='있음'||f['단체석메모'])?0:1; }
   un.sort(function(a,b){return hint(a.f)-hint(b.f)||a.miss.length-b.miss.length||cmp(a.f,b.f);});
   return {yes:yes,un:un};
 }
@@ -246,7 +246,7 @@ function onList(){
   ['use','st','cat','menu','book'].forEach(function(k){ F[k].forEach(function(v){add(k,v,v);}); });
   F.walk.forEach(function(v){add('walk',v,'도보 '+WALK[+v][0]);}); F.price.forEach(function(v){add('price',v,PRICE[+v][0]);});
   if(F.maxW!==null) add('maxW','','도보 '+F.maxW+'분 이내'); if(F.minP!==null||F.maxP!==null) add('maxP','',F.minP===null?won(F.maxP)+' 이하':F.maxP===null?won(F.minP)+' 이상':won(F.minP)+'~'+won(F.maxP)); F.nots.forEach(function(v){add('nots',v,v+' 빼고');}); if(F.q) add('q','','“'+F.q+'” 검색');
-  if(F.seat) add('seat','','단체석 '+F.seat+'인 이상'); if(F.room) add('room','',F.room==='any'?'룸 있음':'룸 '+F.room+'인 이상');
+  if(F.seat) add('seat','',F.seat==='any'?'단체석 있음':'단체석 '+F.seat+'인 이상'); if(F.room) add('room','',F.room==='any'?'룸 있음':'룸 '+F.room+'인 이상');
   if(F.nv) add('nv','','네이버 '+F.nv+' 이상'); if(F.kk) add('kk','','카카오맵 '+F.kk+' 이상'); if(F.onnuri) add('onnuri','','온누리상품권');
   if(F.day!=='') add('day','',F.day==='now'?'지금 영업 중':DAYS[+F.day]+'요일'+(F.time?' '+F.time:'')); return a;
 }
@@ -329,7 +329,7 @@ function hoursOf(f,d){ if(!f._h) return ''; var a=f._h.filter(function(x){return
 /* ---------- 추천: 조건에 맞고 그 시간에 쉬지 않는 곳에서, 정보가 확인된 곳을 먼저 ---------- */
 var recs=[], seen=[], single=false;
 function withMeal(meal,fn){ var u=F.use; F.use=u.length?u:[meal]; var r=fn(); F.use=u; return r; }
-function pool(){ var p=plan(); return withMeal(p.meal,function(){ var y=run().yes; return {all:y,ok:y.filter(function(f){return openAt(f,p.d,p.t)!==false;}).map(function(f){ var s=(prices(f).length?0:1)+(openAt(f,p.d,p.t)===true?0:1); if(p.meal==='회식'&&f['룸']!=='있음'&&!f['단체석메모']&&!num(f['단체석최대'])) s+=2; if(!(num(f['도보분'])<=10)) s+=.5; return {f:f,s:s,r:Math.random()}; })}; }); }
+function pool(){ var p=plan(); return withMeal(p.meal,function(){ var y=run().yes; return {all:y,ok:y.filter(function(f){return openAt(f,p.d,p.t)!==false;}).map(function(f){ var s=(prices(f).length?0:1)+(openAt(f,p.d,p.t)===true?0:1); if(p.meal==='회식'&&f['룸']!=='있음'&&f['단체석']!=='있음'&&!num(f['단체석최대'])) s+=2; if(!(num(f['도보분'])<=10)) s+=.5; return {f:f,s:s,r:Math.random()}; })}; }); }
 function pick(n,more){
   if(!more) seen=[]; var P=pool().ok, a=P.filter(function(x){return seen.indexOf(x.f['ID'])<0;}); if(a.length<Math.min(n,P.length)){ seen=[]; a=P; }
   a.sort(function(x,y){return x.s-y.s||x.r-y.r;}); var out=[]; a.forEach(function(x){ if(out.length<n&&!out.some(function(z){return z.f['분류']===x.f['분류']&&a.some(function(w){return w.s===x.s&&out.indexOf(w)<0&&!out.some(function(q){return q.f['분류']===w.f['분류'];});});})) out.push(x); });
@@ -350,7 +350,7 @@ function heart(f){ var on=liked(f['ID']); return '<button type="button" class="l
 var UN='<span class="un">미확인</span>';
 function price(f,k){ var v=num(f[k]); return v===null?UN:'<span class="nu">'+won(v)+'</span>'; }
 function walk(f){ var v=num(f['도보분']); return v===null?UN:'<span class="nu">'+v+'분</span>'; }
-function space(f){ var a=[]; if(roomText(f)&&f['룸']==='있음') a.push(roomText(f)); if(num(f['단체석최대'])) a.push('단체 '+num(f['단체석최대'])+'인'); else if(f['단체석메모']) a.push('단체 가능'); return a.length?h(a.join(', ')):f['룸']==='없음'?'룸 없음':UN; }
+function space(f){ var a=[]; if(roomText(f)&&f['룸']==='있음') a.push(roomText(f)); if(num(f['단체석최대'])) a.push('단체 '+num(f['단체석최대'])+'인'); else if(f['단체석']==='있음') a.push('단체석 있음'); else if(f['단체석메모']&&!f['단체석']) a.push('단체석 메모 있음'); return a.length?h(a.join(', ')):f['룸']==='없음'||f['단체석']==='없음'?[f['룸']==='없음'?'룸 없음':'',f['단체석']==='없음'?'단체석 없음':''].filter(String).join(', '):UN; }
 function kindOf(f){ return [f['분류'],f['역'].replace(/역$/,'')].filter(String).join(', '); }
 function mealCols(){ var u=F.use, L=u.indexOf('점심')>=0, E=u.indexOf('저녁')>=0||u.indexOf('회식')>=0; return {L:L||!E,E:E||!L}; }
 
@@ -358,7 +358,7 @@ function mealCols(){ var u=F.use, L=u.indexOf('점심')>=0, E=u.indexOf('저녁'
 function th(k,t,c){ var on=sortBy===k; return '<th scope="col" class="'+c+'"'+(on?' aria-sort="ascending"':'')+'>'+(k?'<button type="button" data-sort="'+k+'">'+t+(on?' <i aria-hidden="true">▲</i>':'')+'</button>':t)+'</th>'; }
 function table(a,cap){
   var m=mealCols(), one=m.L!==m.E;
-  return '<table class="tb"><caption>'+h(cap)+'</caption><thead><tr>'+th('name','식당','c-n')+th('','대표 메뉴','c-m')+th('walk','도보','c-w')+(m.L?th(one?'price':'',one?'점심 1인':'점심 1인','c-p'):'')+(m.E?th(one?'price':'','저녁 1인','c-p'):'')+th('','온누리','c-o')+th('','룸, 단체석','c-r')+'<th class="c-k"><span class="sr">찜</span></th></tr></thead><tbody>'+a.map(function(x){ var f=x.f||x, on=f['온누리'];
+  return '<table class="tb"><caption>'+h(cap)+'</caption><thead><tr>'+th('name','식당','c-n')+th('','대표 메뉴','c-m')+th('walk','예상 도보','c-w')+(m.L?th(one?'price':'',one?'점심 1인':'점심 1인','c-p'):'')+(m.E?th(one?'price':'','저녁 1인','c-p'):'')+th('','온누리','c-o')+th('','룸, 단체석','c-r')+'<th class="c-k"><span class="sr">찜</span></th></tr></thead><tbody>'+a.map(function(x){ var f=x.f||x, on=f['온누리'];
     return '<tr data-id="'+h(f['ID'])+'"><td class="c-n"><button type="button" class="nm" data-id="'+h(f['ID'])+'">'+h(f['식당명'])+'</button><span class="sb">'+h(kindOf(f))+'</span></td><td class="c-m"><span>'+(h(f['대표메뉴'])||(f['메뉴종류']?h(f['메뉴종류']):'<span class="un">메뉴 미확인</span>'))+'</span>'+(x.miss?'<span class="ms">모르는 정보: '+h(x.miss.join(', '))+'</span>':'')+'</td><td class="c-w" data-l="도보">'+walk(f)+'</td>'+(m.L?'<td class="c-p" data-l="점심">'+price(f,'점심가격')+'</td>':'')+(m.E?'<td class="c-p" data-l="저녁">'+price(f,'저녁가격')+'</td>':'')+'<td class="c-o'+(on==='가능'?'':' off')+'">'+(on==='가능'?'<b>가능</b>':on==='불가'?'<span class="un">불가</span>':UN)+'</td><td class="c-r'+(space(f)===UN?' off':'')+'">'+space(f)+'</td><td class="c-k">'+heart(f)+'</td></tr>'; }).join('')+'</tbody></table>';
 }
 
@@ -373,7 +373,7 @@ function home(){
   t+='<div class="cols"><section class="main" aria-labelledby="rt"><h2 id="rt" class="sr">추천 식당</h2>';
   if(recs.length){
     t+='<p class="why">조건에 맞는 '+P.all.length+'곳 중 '+(p.label==='지금'?'지금':DAYS[p.d]+'요일 '+hhmm(p.t)+'에')+' 쉬는 곳은 빼고 가까운 곳부터 골랐어요.</p><div class="rc n'+recs.length+'">'+recs.map(function(f){ var k=p.meal==='점심'?'점심가격':'저녁가격', hr=hoursOf(f,p.d);
-      return '<article data-id="'+h(f['ID'])+'"><header><div><button type="button" class="nm" data-id="'+h(f['ID'])+'">'+h(f['식당명'])+'</button><span class="sb">'+h(kindOf(f))+'</span></div>'+heart(f)+'</header><p class="mn">'+(h(f['대표메뉴'])||'대표 메뉴 미확인')+'</p><dl><div class="big"><dt>도보</dt><dd>'+walk(f)+'</dd></div><div class="big"><dt>'+(p.meal==='점심'?'점심':'저녁')+' 1인</dt><dd>'+price(f,k)+'</dd></div><div><dt>'+DAYS[p.d]+'요일</dt><dd>'+(hr||UN)+'</dd></div><div><dt>온누리</dt><dd>'+(f['온누리']?h(f['온누리']):UN)+'</dd></div><div><dt>룸, 단체석</dt><dd>'+space(f)+'</dd></div></dl></article>'; }).join('')+'</div>';
+      return '<article data-id="'+h(f['ID'])+'"><header><div><button type="button" class="nm" data-id="'+h(f['ID'])+'">'+h(f['식당명'])+'</button><span class="sb">'+h(kindOf(f))+'</span></div>'+heart(f)+'</header><p class="mn">'+(h(f['대표메뉴'])||'대표 메뉴 미확인')+'</p><dl><div class="big"><dt>예상 도보</dt><dd>'+walk(f)+'</dd></div><div class="big"><dt>'+(p.meal==='점심'?'점심':'저녁')+' 1인</dt><dd>'+price(f,k)+'</dd></div><div><dt>'+DAYS[p.d]+'요일</dt><dd>'+(hr||UN)+'</dd></div><div><dt>온누리</dt><dd>'+(f['온누리']?h(f['온누리']):UN)+'</dd></div><div><dt>룸, 단체석</dt><dd>'+space(f)+'</dd></div></dl></article>'; }).join('')+'</div>';
     t+='<div class="act"><button type="button" class="b k" data-pick="'+(single?1:3)+'">'+(single?'다시 뽑기':'다른 식당 추천받기')+'</button><button type="button" class="b" data-pick="'+(single?3:1)+'">'+(single?'3곳 추천받기':'아무거나 하나 골라줘')+'</button><button type="button" class="lnk" data-all>조건에 맞는 '+P.all.length+'곳 모두 보기</button></div>';
   } else t+=empty(P.all.length?'조건에 맞는 곳이 그 시간에는 모두 쉬어요.':'조건에 맞는 곳이 없어요.');
   var L=likes(); t+='</section><aside><section><h2>찜한 식당'+(L.length?' <span>'+L.length+'</span>':'')+'</h2>'+(L.length?'<ul class="mini">'+L.slice(0,5).map(function(f){ return '<li><button type="button" data-id="'+h(f['ID'])+'"><b>'+h(f['식당명'])+'</b><span>'+walk(f)+'</span><span>'+price(f,p.meal==='점심'?'점심가격':'저녁가격')+'</span></button></li>'; }).join('')+'</ul>'+(L.length>1?'<button type="button" class="lnk" data-view="saved">찜한 곳 비교하기</button>':''):'<p>하트를 누르면 여기에 모여요. 이 기기에서만 보여요.</p>')+'</section><section><h2>음식으로 고르기</h2><ul class="cat">'+Object.keys(MENU).map(function(c){ return [c,D.foods.filter(function(f){return f['분류']===c;}).length]; }).filter(function(x){return x[1];}).sort(function(a,b){return b[1]-a[1];}).map(function(x){ return '<li><button type="button" data-cat="'+h(x[0])+'">'+h(x[0])+' <span>'+x[1]+'</span></button></li>'; }).join('')+'</ul></section></aside></div>';
@@ -406,13 +406,13 @@ function bar(){
     '<button type="button" class="tg" data-quick="4" aria-pressed="'+F.onnuri+'">온누리상품권</button>'+
     dd('more','상세 필터'+(dn?' '+dn:''),dn,
       '<h3>언제 가요?</h3><div class="sel"><label><span>요일</span><select id="day"><option value="">상관없음</option><option value="now"'+(F.day==='now'?' selected':'')+'>지금 영업 중</option>'+DAYS.split('').map(function(d,i){return '<option value="'+i+'"'+(F.day===String(i)?' selected':'')+'>'+d+'요일</option>';}).join('')+'</select></label><label><span>시간</span><select id="time"'+(F.day===''||F.day==='now'?' disabled':'')+'><option value="">상관없음</option>'+times+'</select></label></div>'+
-      '<h3>가까운 역</h3>'+chips('st',ST)+'<h3>룸</h3>'+pickOne('room',[['any','룸 있음']].concat(SEAT.map(function(n){return [n,n===25?'25인 이상':n+'인 룸'];})))+'<h3>단체석</h3>'+pickOne('seat',SEAT.map(function(n){return [n,n===25?'25인 이상':n+'인석'];}))+'<h3>예약 방법</h3>'+chips('book',BOOK)+'<h3>네이버지도 평점</h3>'+pickOne('nv',rate)+'<h3>카카오맵 평점</h3>'+pickOne('kk',rate),true)+'</div>';
+      '<h3>가까운 역</h3>'+chips('st',ST)+'<h3>룸</h3>'+pickOne('room',[['any','룸 있음']].concat(SEAT.map(function(n){return [n,n===25?'25인 이상':n+'인 룸'];})))+'<h3>단체석</h3>'+pickOne('seat',[['any','단체석 있음']].concat(SEAT.map(function(n){return [n,n===25?'25인 이상':n+'인석'];})))+'<h3>예약 방법</h3>'+chips('book',BOOK)+'<h3>네이버지도 평점</h3>'+pickOne('nv',rate)+'<h3>카카오맵 평점</h3>'+pickOne('kk',rate),true)+'</div>';
   pw=$('v-list').querySelector('.pb'); if(pw) pw.scrollTop=y; fx=$('v-list').querySelector('.fl'); if(fx) fx.scrollLeft=sx;
   $('bar').classList.toggle('op',!!open);
 }
 function list(){
   var r=run(), on=onList(); last=r; bar();
-  var lk=r.un.filter(function(x){return (F.seat||F.room)&&(x.f['룸']==='있음'||x.f['단체석메모']);}), ot=r.un.filter(function(x){return lk.indexOf(x)<0;});
+  var lk=r.un.filter(function(x){return (F.seat||F.room)&&(x.f['룸']==='있음'||x.f['단체석']==='있음'||x.f['단체석메모']);}), ot=r.un.filter(function(x){return lk.indexOf(x)<0;});
   var t=(only&&on.length?'<p class="nt">앞에서 고른 조건에 더해서 찾았어요. <button type="button" class="lnk" data-only>방금 검색한 조건만 보기</button></p>':'')+(notes.length?'<p class="nt">'+notes.map(h).join(' ')+'</p>':'')+(on.length?'<div class="on" aria-label="적용된 조건">'+on.join('')+'<button type="button" class="lnk" data-reset>전체 초기화</button></div>':'');
   t+='<div class="hd2"><h1 id="cnt" aria-live="polite">'+(on.length?'조건에 맞는 식당 ':'전체 식당 ')+'<b>'+r.yes.length+'곳</b></h1><label class="so"><span class="sr">정렬</span><select id="sort">'+[['walk','가까운 순'],['price','가격 낮은 순'],['nv','네이버 평점 순'],['kk','카카오맵 평점 순'],['name','이름 순']].map(function(x){return '<option value="'+x[0]+'"'+(sortBy===x[0]?' selected':'')+'>'+x[1]+'</option>';}).join('')+'</select></label></div>';
   var full=r.yes.filter(function(f){return !basic(f);}), bs=r.yes.filter(basic);
@@ -438,17 +438,17 @@ function detail(f){
   function rate(v){ v=num(v); return v?'<b>'+v+'</b>'+(f['평점확인일']?'<small>'+h(f['평점확인일'])+' 확인</small>':''):UN; }
   function ex(u,t,c){ return '<a class="b '+(c||'')+'" target="_blank" rel="noopener" href="'+h(u)+'">'+t+'</a>'; }
   var hrs=f['영업시간']?h(f['영업시간']).split('/').join('<br>')+(f['브레이크타임']?'<small>브레이크타임 '+h(f['브레이크타임'])+'</small>':''):UN; if(f['영업메모']) hrs+='<small>'+h(f['영업메모'])+'</small>';
-  var bk=f._book.length?h(f._book.join(', ')):UN; if(url(f['예약링크'])) bk+='<br><a href="'+h(url(f['예약링크']))+'" target="_blank" rel="noopener">예약하러 가기</a>';
-  var seat=num(f['단체석최대'])?'최대 '+num(f['단체석최대'])+'인':f['단체석메모']?'':UN; if(f['단체석메모']) seat+=(seat?'<small>':'')+h(f['단체석메모'])+(seat?'</small>':'');
+  var bk=f['예약가능']==='불가'?'예약 불가':f._book.length?h(f._book.join(', ')):f['예약가능']==='가능'?'가능 (방법 미확인)':UN; if(url(f['예약링크'])) bk+='<br><a href="'+h(url(f['예약링크']))+'" target="_blank" rel="noopener">예약하러 가기</a>';
+  var seat=f['단체석']==='없음'?'없음':num(f['단체석최대'])?'최대 '+num(f['단체석최대'])+'인':f['단체석']==='있음'?'있음 (최대 인원 미확인)':f['단체석메모']?'':UN; if(f['단체석메모']) seat+=(seat?'<small>':'')+h(f['단체석메모'])+(seat?'</small>':'');
   var rows=[['대표 메뉴',h(f['대표메뉴'])||UN],['메뉴 종류',h([f['분류'],f._menu.join(', ')].filter(String).join(': '))||UN],['영업시간',hrs],['주소',h(f['주소'])||UN],['전화',tel?'<a href="tel:'+h(tel.replace(/[^\d+]/g,''))+'">'+h(tel)+'</a>':UN],['예약',bk],['룸',(roomText(f)||UN)+(f['룸메모']?'<small>'+h(f['룸메모'])+'</small>':'')],['단체석',seat],['온누리상품권',f['온누리']?h(f['온누리'])+'<small>2026년 10월 31일 가맹점 목록 기준</small>':UN],['네이버 평점',rate(f['네이버평점'])],['카카오맵 평점',rate(f['카카오평점'])]]; if(f['참고']) rows.push(['참고',h(f['참고'])]);
   var rv=D.reviews.filter(function(x){return norm(x['식당명'])===norm(nm);});
   show('<div class="dh"><div><h2 id="dt">'+h(nm)+'</h2><p>'+h([f['역']?f['역']+' 근처':'',f['용도']].filter(String).join(', '))+'</p></div>'+heart(f)+'<button class="x" type="button" data-x aria-label="닫기">✕</button></div>'+
-   '<dl class="sum"><div><dt>도보</dt><dd>'+walk(f)+'</dd></div><div><dt>점심 1인</dt><dd>'+price(f,'점심가격')+'</dd></div><div><dt>저녁 1인</dt><dd>'+price(f,'저녁가격')+'</dd></div></dl><p class="st">'+(st===null?'영업시간을 아직 몰라요. 가기 전에 확인해주세요.':st?'지금 영업 중이에요.':'지금은 영업 시간이 아니에요.')+'</p>'+
+   '<dl class="sum"><div><dt>예상 도보</dt><dd>'+walk(f)+(num(f['보행거리m'])?'<small>'+num(f['보행거리m']).toLocaleString('ko-KR')+'m</small>':'')+'</dd></div><div><dt>점심 1인</dt><dd>'+price(f,'점심가격')+'</dd></div><div><dt>저녁 1인</dt><dd>'+price(f,'저녁가격')+'</dd></div></dl><p class="st">'+(st===null?'영업시간을 아직 몰라요. 가기 전에 확인해주세요.':st?'지금 영업 중이에요.':'지금은 영업 시간이 아니에요.')+'</p>'+
    '<div class="act">'+(tel?'<a class="b k" href="tel:'+h(tel.replace(/[^\d+]/g,''))+'">전화하기</a>':'')+ex(nv,'네이버지도',tel?'':'k')+ex(kk,'카카오맵')+ex(gg,'구글지도')+'</div>'+
    '<table class="dt">'+rows.map(function(r){return '<tr><th scope="row">'+r[0]+'</th><td>'+r[1]+'</td></tr>';}).join('')+'</table>'+
    '<h3>한줄평</h3>'+(rv.length?'<ul class="rv">'+rv.map(function(x){return '<li>'+h(x['내용'])+'<small>'+h([x['이름']||'익명',x['날짜']].filter(String).join(', '))+'</small></li>';}).join('')+'</ul>':'<p class="fn">아직 한줄평이 없어요.</p>')+
    '<div class="act"><button class="b" type="button" data-req="한줄평" data-n="'+h(nm)+'">한줄평 남기기</button><button class="b" type="button" data-req="정보 수정" data-n="'+h(nm)+'">틀린 정보 알려주기</button></div>'+
-   '<p class="fn">가격은 가장 저렴한 대표 메뉴 기준이고, 도보 시간은 SKT타워에서 어림잡은 값이에요. '+(f['정보확인일']?h(f['정보확인일'])+'에 정리한 정보예요. ':'')+(f['출처']==='공공데이터'?'이름, 주소, 업종은 소상공인시장진흥공단 상가 정보(2026년 9월)와 서울시 일반음식점 인허가(2026년 12월)에서 가져왔어요. 전화번호는 오래된 번호일 수 있어요.':split(f['출처']).some(url)?'출처: '+split(f['출처']).filter(url).map(function(u){return '<a href="'+h(u)+'" target="_blank" rel="noopener">'+h(u.split('/')[2].replace(/^www\./,''))+'</a>';}).join(', '):'')+'</p>');
+   '<p class="fn">가격은 가장 저렴한 대표 메뉴 기준이고, '+(num(f['보행거리m'])?'예상 도보시간은 SKT타워에서 걸을 수 있는 길을 따라 시속 4km로 계산했고, 신호 대기는 뺐어요. ':'예상 도보시간은 SKT타워에서 어림잡은 값이에요. ')+(f['상세출처']?'상세 정보 출처('+h(f['상세확인일'])+' 확인): '+split(f['상세출처']).filter(url).map(function(u){return '<a href="'+h(u)+'" target="_blank" rel="noopener">'+h(u.split('/')[2].replace(/^www\./,''))+'</a>';}).join(', ')+'. ':'')+(f['정보확인일']?h(f['정보확인일'])+'에 정리한 정보예요. ':'')+(f['출처']==='공공데이터'?'이름, 주소, 업종은 소상공인시장진흥공단 상가 정보(2026년 9월)와 서울시 일반음식점 인허가(2026년 12월)에서 가져왔어요. 전화번호는 오래된 번호일 수 있어요.':split(f['출처']).some(url)?'출처: '+split(f['출처']).filter(url).map(function(u){return '<a href="'+h(u)+'" target="_blank" rel="noopener">'+h(u.split('/')[2].replace(/^www\./,''))+'</a>';}).join(', '):'')+'</p>');
 }
 
 /* ---------- 검색: 이름이면 바로 열고, 말이면 필터로 바꾼다 ---------- */
@@ -522,7 +522,8 @@ if(window.MOCK) $('ft').textContent+=' 미리보기라 보낸 요청은 저장�
 (function(){ var l=document.createElement('link'); l.rel='icon'; l.href='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text x="50" y="54" font-size="84" text-anchor="middle" dominant-baseline="central">'+$('icon').textContent+'</text></svg>'); document.head.appendChild(l); })();
 call('getData',[true]).then(function(r){
   if(r.rows) r.foods=r.rows.map(function(a){ var o={}; r.cols.forEach(function(c,i){o[c]=a[i]||'';}); return o; });
-  D=r; D.foods.forEach(function(f){ f._use=split(f['용도']); f._menu=split(f['메뉴종류']); f._book=split(f['예약']); f._h=hours(f['영업시간']); f._b=hours(f['브레이크타임']); f._text=norm([f['식당명'],f['분류'],f['메뉴종류'],f['대표메뉴'],f['주소'],f['역']].join(' ')); });
+  D=r; D.foods.forEach(function(f){ if(num(f['예상도보분'])) f['도보분']=f['예상도보분']; f._use=split(f['용도']); f._menu=split(f['메뉴종류']); f._book=split(f['예약']); f._h=hours(f['영업시간']); f._b=hours(f['브레이크타임']); f._text=norm([f['식당명'],f['분류'],f['메뉴종류'],f['대표메뉴'],f['주소'],f['역']].join(' ')); });
+  if(D.foods.some(function(f){return f['보행거리m'];})) $('ft').insertAdjacentHTML('beforeend',' 도보 경로 자료: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> (ODbL).');
   $('ld').hidden=true; changed(); if(GAS) setView(''); else route(cur()); if(view==='') setView('');
 }).catch(function(e){ $('ld').textContent=msg(e); $('ld').className='er'; });
 </script>
