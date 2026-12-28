@@ -24,7 +24,7 @@ h1,h2,h3,p,ul,dl,dd,table{margin:0;padding:0}ul{list-style:none}a{color:var(--fo
 /* 머리글 */
 .top{background:var(--pa);border-bottom:1px solid var(--li);position:sticky;top:0;z-index:10}
 .top .in{display:flex;align-items:center;gap:24px;height:64px}
-.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px;white-space:nowrap}.bowl{width:26px;height:26px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px;white-space:nowrap}#icon{font-size:24px;line-height:1}
 .nv{display:flex;align-self:stretch}.nv button{padding:0 14px;color:var(--so);font-weight:500;border-bottom:3px solid transparent;border-top:3px solid transparent;white-space:nowrap}
 .nv button:hover{color:var(--ink)}.nv [aria-current]{color:var(--ink);font-weight:700;border-bottom-color:var(--ye)}
 #sf{position:relative;flex:1;max-width:440px;margin-left:auto}
@@ -136,7 +136,7 @@ td.c-n .nm{display:block;line-height:1.4}td.c-w,td.c-p{font-weight:600}td.c-m{fo
 </head>
 <body>
 <header class="top"><div class="in">
-<button type="button" class="logo" data-view=""><svg class="bowl" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 15h26c0 6.4-4 11-9 12.4V29h-8v-1.6C7 26 3 21.4 3 15z" fill="#f0b429"/><path d="M11 11c-2-2.2 2-3.8 0-6.5M16 11c-2-2.2 2-3.8 0-6.5M21 11c-2-2.2 2-3.8 0-6.5" fill="none" stroke="#2b2925" stroke-width="2" stroke-linecap="round"/></svg><span>을지로 뭐 먹지</span></button>
+<button type="button" class="logo" data-view=""><!-- 아이콘: 아래 숫자만 바꾸면 화면과 탭 아이콘이 같이 바뀌어요 --><span id="icon" aria-hidden="true">&#127834;</span><span>을지로 뭐 먹지</span></button>
 <nav class="nv" aria-label="화면"><button type="button" data-view="">추천</button><button type="button" data-view="list">전체 목록</button><button type="button" data-view="saved">찜 <span class="lc"></span></button></nav>
 <form id="sf" role="search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2L17 17"/></svg><input id="q" type="search" role="combobox" aria-expanded="false" aria-controls="sg" aria-autocomplete="list" autocomplete="off" maxlength="200" enterkeyhint="search" aria-label="식당 이름이나 원하는 조건으로 찾기" placeholder="식당 이름, 또는 10분 안에 국밥"><ul id="sg" role="listbox" aria-label="식당 이름" hidden></ul></form>
 <button type="button" class="rq" data-req="식당 추가">식당 추가 요청</button>
@@ -519,6 +519,7 @@ document.addEventListener('submit',function(e){
 });
 
 if(window.MOCK) $('ft').textContent+=' 미리보기라 보낸 요청은 저장되지 않아요.';
+(function(){ var l=document.createElement('link'); l.rel='icon'; l.href='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text x="50" y="54" font-size="84" text-anchor="middle" dominant-baseline="central">'+$('icon').textContent+'</text></svg>'); document.head.appendChild(l); })();
 call('getData',[true]).then(function(r){
   if(r.rows) r.foods=r.rows.map(function(a){ var o={}; r.cols.forEach(function(c,i){o[c]=a[i]||'';}); return o; });
   D=r; D.foods.forEach(function(f){ f._use=split(f['용도']); f._menu=split(f['메뉴종류']); f._book=split(f['예약']); f._h=hours(f['영업시간']); f._b=hours(f['브레이크타임']); f._text=norm([f['식당명'],f['분류'],f['메뉴종류'],f['대표메뉴'],f['주소'],f['역']].join(' ')); });
