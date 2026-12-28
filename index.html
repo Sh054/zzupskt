@@ -131,6 +131,7 @@ td.c-n .nm{display:block;line-height:1.4}td.c-w,td.c-p{font-weight:600}td.c-m{fo
 .nt .lnk{min-height:28px}
 @media(min-width:761px) and (max-width:920px){.c-n{width:168px}.c-w{width:68px}.c-p{width:96px}.c-o{width:66px}.c-k{width:50px}.c-r{display:none}.tb td,.tb th{padding-left:8px;padding-right:8px}}
 @media(max-width:760px){#dw{width:100%}}
+.mo{margin-top:12px}.mo span{font-weight:400;color:var(--so);margin-left:8px}
 </style>
 </head>
 <body>
@@ -202,7 +203,7 @@ function inRange(v,keys,tb){ return keys.some(function(k){ var r=tb[+k]; return 
 function prices(f){ var L=num(f['점심가격']), E=num(f['저녁가격']), u=F.use, a=[]; var lunch=!u.length||u.indexOf('점심')>=0, eve=!u.length||u.indexOf('저녁')>=0||u.indexOf('회식')>=0; if(lunch&&L!==null) a.push(L); if(eve&&E!==null) a.push(E); return a; }
 function any(list,want){ return want.some(function(w){return list.indexOf(w)>=0;}); }
 var TEST={
- use:function(f){ return !F.use.length||any(f._use,F.use); },
+ use:function(f){ return !F.use.length||(f._use.length?any(f._use,F.use):null); },
  st:function(f){ return !F.st.length||(f['역']?F.st.indexOf(f['역'])>=0:null); },
  menu:function(f){ if(!F.cat.length&&!F.menu.length) return true; if(!f['분류']&&!f._menu.length) return null;
    var cats=F.cat.filter(function(c){ return !F.menu.some(function(m){return MENU[c].indexOf(m)>=0;}); });
@@ -211,7 +212,7 @@ var TEST={
  walk:function(f){ if(!F.walk.length) return true; var v=num(f['도보분']); return v===null?null:inRange(v,F.walk,WALK); },
  maxW:function(f){ if(F.maxW===null) return true; var v=num(f['도보분']); return v===null?null:v<=F.maxW; },
  maxP:function(f){ if(F.maxP===null&&F.minP===null) return true; var p=prices(f); return p.length?p.some(function(v){return (F.maxP===null||v<=F.maxP)&&(F.minP===null||v>=F.minP);}):null; },
- nots:function(f){ return !F.nots.some(function(n){return f['분류']===n||f._menu.indexOf(n)>=0;}); },
+ nots:function(f){ if(F.nots.length&&!f['분류']&&!f._menu.length) return null; return !F.nots.some(function(n){return f['분류']===n||f._menu.indexOf(n)>=0;}); },
  book:function(f){ if(!F.book.length) return true; return f._book.length?any(f._book,F.book):null; },
  seat:function(f){ if(!F.seat) return true; var v=num(f['단체석최대']); return v===null?null:v>=+F.seat; },
  room:function(f){ if(!F.room) return true; if(f['룸']==='없음') return false; if(f['룸']!=='있음') return null; if(F.room==='any') return true; var v=num(f['룸최대']); return v===null?null:v>=+F.room; },
@@ -220,7 +221,7 @@ var TEST={
  onnuri:function(f){ if(!F.onnuri) return true; return f['온누리']==='가능'?true:f['온누리']==='불가'?false:null; },
  time:function(f){ if(F.day==='') return true; var d,t=null; if(F.day==='now'){ var k=new Date(Date.now()+9*36e5); d=(k.getUTCDay()+6)%7; t=k.getUTCHours()*60+k.getUTCMinutes(); } else { d=+F.day; if(F.time) t=+F.time.slice(0,2)*60+ +F.time.slice(3); } return openAt(f,d,t); }
 };
-var LABEL={st:'역',menu:'메뉴',price:'가격',walk:'도보 거리',book:'예약 방법',seat:'단체석 인원',room:'룸',nv:'네이버 평점',kk:'카카오맵 평점',onnuri:'온누리상품권',time:'영업시간',maxW:'도보 거리',maxP:'가격'};
+var LABEL={use:'점심, 저녁, 회식 여부',nots:'음식 종류',st:'역',menu:'메뉴',price:'가격',walk:'도보 거리',book:'예약 방법',seat:'단체석 인원',room:'룸',nv:'네이버 평점',kk:'카카오맵 평점',onnuri:'온누리상품권',time:'영업시간',maxW:'도보 거리',maxP:'가격'};
 function run(){
   var q=norm(F.q), yes=[], un=[];
   D.foods.forEach(function(f){
@@ -358,7 +359,7 @@ function th(k,t,c){ var on=sortBy===k; return '<th scope="col" class="'+c+'"'+(o
 function table(a,cap){
   var m=mealCols(), one=m.L!==m.E;
   return '<table class="tb"><caption>'+h(cap)+'</caption><thead><tr>'+th('name','식당','c-n')+th('','대표 메뉴','c-m')+th('walk','도보','c-w')+(m.L?th(one?'price':'',one?'점심 1인':'점심 1인','c-p'):'')+(m.E?th(one?'price':'','저녁 1인','c-p'):'')+th('','온누리','c-o')+th('','룸, 단체석','c-r')+'<th class="c-k"><span class="sr">찜</span></th></tr></thead><tbody>'+a.map(function(x){ var f=x.f||x, on=f['온누리'];
-    return '<tr data-id="'+h(f['ID'])+'"><td class="c-n"><button type="button" class="nm" data-id="'+h(f['ID'])+'">'+h(f['식당명'])+'</button><span class="sb">'+h(kindOf(f))+'</span></td><td class="c-m"><span>'+(h(f['대표메뉴'])||UN)+'</span>'+(x.miss?'<span class="ms">모르는 정보: '+h(x.miss.join(', '))+'</span>':'')+'</td><td class="c-w" data-l="도보">'+walk(f)+'</td>'+(m.L?'<td class="c-p" data-l="점심">'+price(f,'점심가격')+'</td>':'')+(m.E?'<td class="c-p" data-l="저녁">'+price(f,'저녁가격')+'</td>':'')+'<td class="c-o'+(on==='가능'?'':' off')+'">'+(on==='가능'?'<b>가능</b>':on==='불가'?'<span class="un">불가</span>':UN)+'</td><td class="c-r'+(space(f)===UN?' off':'')+'">'+space(f)+'</td><td class="c-k">'+heart(f)+'</td></tr>'; }).join('')+'</tbody></table>';
+    return '<tr data-id="'+h(f['ID'])+'"><td class="c-n"><button type="button" class="nm" data-id="'+h(f['ID'])+'">'+h(f['식당명'])+'</button><span class="sb">'+h(kindOf(f))+'</span></td><td class="c-m"><span>'+(h(f['대표메뉴'])||(f['메뉴종류']?h(f['메뉴종류']):'<span class="un">메뉴 미확인</span>'))+'</span>'+(x.miss?'<span class="ms">모르는 정보: '+h(x.miss.join(', '))+'</span>':'')+'</td><td class="c-w" data-l="도보">'+walk(f)+'</td>'+(m.L?'<td class="c-p" data-l="점심">'+price(f,'점심가격')+'</td>':'')+(m.E?'<td class="c-p" data-l="저녁">'+price(f,'저녁가격')+'</td>':'')+'<td class="c-o'+(on==='가능'?'':' off')+'">'+(on==='가능'?'<b>가능</b>':on==='불가'?'<span class="un">불가</span>':UN)+'</td><td class="c-r'+(space(f)===UN?' off':'')+'">'+space(f)+'</td><td class="c-k">'+heart(f)+'</td></tr>'; }).join('')+'</tbody></table>';
 }
 
 /* ---------- 화면 1: 추천 ---------- */
@@ -386,6 +387,9 @@ function empty(msg){
 }
 
 /* ---------- 화면 2: 전체 목록 ---------- */
+/* 공공데이터로 더한 곳은 이름, 위치, 업종만 안다. 가격이나 대표 메뉴를 채우면 정리된 곳으로 올라간다 */
+function basic(f){ return f['출처']==='공공데이터'&&!f['대표메뉴']&&num(f['점심가격'])===null&&num(f['저녁가격'])===null; }
+var more={}; function cutTable(k,a,cap){ var n=more[k]||30; return table(a.slice(0,n),cap)+(a.length>n?'<button type="button" class="b mo" data-more="'+k+'">30곳 더 보기 <span>'+(a.length-n)+'곳 남음</span></button>':''); }
 var open='', notes=[], only=null;
 function dd(k,t,on,body,wide){ return '<div class="dd'+(wide?' w':'')+'"><button type="button" class="tg ar" data-open="'+k+'" aria-expanded="'+(open===k)+'" aria-pressed="'+!!on+'">'+t+'</button>'+(open===k?'<div class="pop" role="dialog" aria-label="'+h(t)+'"><div class="pb">'+body+'</div><div class="pf"><button type="button" class="b k" data-close>'+run().yes.length+'곳 보기</button></div></div><div class="bk" data-close></div>':'')+'</div>'; }
 function caps(k,list){ return '<div class="c">'+list.map(function(x){ return '<label><input type="checkbox" data-cap="'+k+'" value="'+x[0]+'"'+(F[k]===x[0]&&!(k==='maxP'&&F.minP!==null)?' checked':'')+'>'+x[1]+'</label>'; }).join('')+'</div>'; }
@@ -411,9 +415,11 @@ function list(){
   var lk=r.un.filter(function(x){return (F.seat||F.room)&&(x.f['룸']==='있음'||x.f['단체석메모']);}), ot=r.un.filter(function(x){return lk.indexOf(x)<0;});
   var t=(only&&on.length?'<p class="nt">앞에서 고른 조건에 더해서 찾았어요. <button type="button" class="lnk" data-only>방금 검색한 조건만 보기</button></p>':'')+(notes.length?'<p class="nt">'+notes.map(h).join(' ')+'</p>':'')+(on.length?'<div class="on" aria-label="적용된 조건">'+on.join('')+'<button type="button" class="lnk" data-reset>전체 초기화</button></div>':'');
   t+='<div class="hd2"><h1 id="cnt" aria-live="polite">'+(on.length?'조건에 맞는 식당 ':'전체 식당 ')+'<b>'+r.yes.length+'곳</b></h1><label class="so"><span class="sr">정렬</span><select id="sort">'+[['walk','가까운 순'],['price','가격 낮은 순'],['nv','네이버 평점 순'],['kk','카카오맵 평점 순'],['name','이름 순']].map(function(x){return '<option value="'+x[0]+'"'+(sortBy===x[0]?' selected':'')+'>'+x[1]+'</option>';}).join('')+'</select></label></div>';
-  t+=r.yes.length?table(r.yes,'조건에 맞는 식당'):empty(r.un.length?'모든 조건이 확인된 곳은 아직 없어요. 아래에 확인이 더 필요한 곳을 모아뒀어요.':'조건에 맞는 곳이 없어요.');
+  var full=r.yes.filter(function(f){return !basic(f);}), bs=r.yes.filter(basic);
+  t+=full.length?table(full,'조건에 맞는 식당'):bs.length?'':empty(r.un.length?'모든 조건이 확인된 곳은 아직 없어요. 아래에 확인이 더 필요한 곳을 모아뒀어요.':'조건에 맞는 곳이 없어요.');
+  if(bs.length) t+='<section class="mb"><h2>이름과 위치만 아는 곳 '+bs.length+'곳</h2><p>공공데이터로 더한 식당이라 가격, 메뉴, 영업시간은 아직 몰라요.</p>'+cutTable('bs',bs,'이름과 위치만 아는 곳')+'</section>';
   if(lk.length) t+='<section class="mb"><h2>전화로 물어볼 만한 곳 '+lk.length+'곳</h2><p>룸이나 단체석은 있는데 인원이나 다른 정보가 미확인이에요.</p>'+table(lk,'전화로 물어볼 만한 곳')+'</section>';
-  if(ot.length&&on.length) t+='<details class="mb"'+(r.yes.length||lk.length?'':' open')+'><summary>확인이 더 필요한 곳 '+ot.length+'곳</summary><p>고른 조건 중에 아직 모르는 정보가 있는 식당이에요.</p>'+table(ot,'확인이 더 필요한 곳')+'</details>';
+  if(ot.length&&on.length) t+='<details class="mb"'+(r.yes.length||lk.length?(more.ot?' open':''):' open')+'><summary>확인이 더 필요한 곳 '+ot.length+'곳</summary><p>고른 조건 중에 아직 모르는 정보가 있는 식당이에요.</p>'+cutTable('ot',ot,'확인이 더 필요한 곳')+'</details>';
   $('res').innerHTML=t+'<div class="ask"><span>목록에 없는 식당을 알고 있나요?</span><button type="button" class="b" data-req="식당 추가">식당 추가 요청하기</button></div>';
 }
 
@@ -442,14 +448,14 @@ function detail(f){
    '<table class="dt">'+rows.map(function(r){return '<tr><th scope="row">'+r[0]+'</th><td>'+r[1]+'</td></tr>';}).join('')+'</table>'+
    '<h3>한줄평</h3>'+(rv.length?'<ul class="rv">'+rv.map(function(x){return '<li>'+h(x['내용'])+'<small>'+h([x['이름']||'익명',x['날짜']].filter(String).join(', '))+'</small></li>';}).join('')+'</ul>':'<p class="fn">아직 한줄평이 없어요.</p>')+
    '<div class="act"><button class="b" type="button" data-req="한줄평" data-n="'+h(nm)+'">한줄평 남기기</button><button class="b" type="button" data-req="정보 수정" data-n="'+h(nm)+'">틀린 정보 알려주기</button></div>'+
-   '<p class="fn">가격은 가장 저렴한 대표 메뉴 기준이고, 도보 시간은 SKT타워에서 어림잡은 값이에요. '+(f['정보확인일']?h(f['정보확인일'])+'에 정리한 정보예요. ':'')+(split(f['출처']).some(url)?'출처: '+split(f['출처']).filter(url).map(function(u){return '<a href="'+h(u)+'" target="_blank" rel="noopener">'+h(u.split('/')[2].replace(/^www\./,''))+'</a>';}).join(', '):'')+'</p>');
+   '<p class="fn">가격은 가장 저렴한 대표 메뉴 기준이고, 도보 시간은 SKT타워에서 어림잡은 값이에요. '+(f['정보확인일']?h(f['정보확인일'])+'에 정리한 정보예요. ':'')+(f['출처']==='공공데이터'?'이름, 주소, 업종은 소상공인시장진흥공단 상가 정보(2026년 9월)와 서울시 일반음식점 인허가(2026년 12월)에서 가져왔어요. 전화번호는 오래된 번호일 수 있어요.':split(f['출처']).some(url)?'출처: '+split(f['출처']).filter(url).map(function(u){return '<a href="'+h(u)+'" target="_blank" rel="noopener">'+h(u.split('/')[2].replace(/^www\./,''))+'</a>';}).join(', '):'')+'</p>');
 }
 
 /* ---------- 검색: 이름이면 바로 열고, 말이면 필터로 바꾼다 ---------- */
 function byName(raw){ var nm=norm(raw).replace(/(어때|알려줘|정보|보여줘|찾아줘|\?|!)+$/,''); return nm.length<2?[]:D.foods.filter(function(f){ var a=norm(f['식당명']); return a===nm||(nm.length>2&&a.indexOf(nm)===0&&!WORD.some(function(w){return norm(w[0])===nm;}))||(a.length>2&&nm.indexOf(a)>=0); }); }
 function apply(p){ for(var k in p) F[k]=p[k]; if(p.maxW!==undefined) F.walk=[]; if(p.maxP!==undefined||p.minP!==undefined) F.price=[]; }
 function search(raw){
-  sug([]); $('q').blur(); notes=[]; var hit=byName(raw); if(hit.length===1){ $('q').value=''; go(hit[0]['ID']); return; }
+  sug([]); $('q').blur(); notes=[]; var hit=byName(raw); if(hit.length===1&&basic(hit[0])&&Object.keys(read(raw).p).length) hit=[]; if(hit.length===1){ $('q').value=''; go(hit[0]['ID']); return; }
   last=run(); var r=read(raw), any=Object.keys(r.p).length; if(r.cmd==='reset'||r.cmd==='all'){ F=fresh(); sortBy='walk'; }
   if(any||r.cmd){ var had=onList().length; F.q=''; apply(r.p); notes=r.note; only=any&&had&&r.cmd!=='pick'&&!/(더|말고|빼고|중에|에서)/.test(raw)?r.p:null; $('q').value=''; changed(); if(r.cmd==='pick'){ pick(1); home(); to(''); } else to('list'); return; }
   var w=raw.replace(/(먹고 ?싶\S*|추천\S*|찾아\S*|알려\S*|보여\S*|있어\??|맛집|식당|어디\S*|좀|요|\?|!|\.)/g,' ').trim(); only=onList().length?{q:w||raw}:null; F.q=w||raw; $('q').value=''; changed(); to('list');
@@ -460,7 +466,7 @@ function suggest(){ var q=norm($('q').value); if(!D||!q) return sug([]); sug(D.f
 
 /* ---------- 상태가 바뀌면 화면 전부가 같은 조건을 본다 ---------- */
 var view='', pos={};
-function changed(){ remember(); pos.list=0; if(view==='list'&&window.scrollY) window.scrollTo(0,0); if(D){ if(view!=='list') open=''; pick(single?1:3); home(); list(); saved(); badge(); } }
+function changed(){ more={}; remember(); pos.list=0; if(view==='list'&&window.scrollY) window.scrollTo(0,0); if(D){ if(view!=='list') open=''; pick(single?1:3); home(); list(); saved(); badge(); } }
 function badge(){ var n=likes().length; document.querySelectorAll('.lc').forEach(function(x){x.textContent=n?n:'';}); }
 function drop(k,v){ if(k==='day'){F.day='';F.time='';} else if(k==='onnuri') F.onnuri=false; else if(k==='maxW') F.maxW=null; else if(k==='maxP'){F.maxP=null;F.minP=null;} else if(Array.isArray(F[k])){ F[k]=F[k].filter(function(x){return x!==v;}); if(k==='cat') F.menu=F.menu.filter(function(m){return MENU[v].indexOf(m)<0;}); if(k==='menu'){ var c=catOf(v); if(c&&!F.menu.some(function(m){return MENU[c].indexOf(m)>=0;})) F.cat=F.cat.filter(function(x){return x!==c;}); } } else F[k]=''; }
 function setView(v){ if(v!==view){ pos[view]=window.scrollY; view=v; ['home','list','saved'].forEach(function(x){ $('v-'+x).hidden=x!==(v||'home'); }); window.scrollTo(0,pos[v]||0); }
@@ -489,7 +495,7 @@ document.addEventListener('click',function(e){
   else if('all' in d){ if(!F.use.length) F.use=[plan().meal]; notes=[]; only=null; pos.list=0; changed(); to('list'); }
   else if(d.cat){ F.cat=[d.cat]; F.menu=[]; notes=[]; only=null; pos.list=0; changed(); to('list'); }
   else if(d.open){ open=open===d.open?'':d.open; bar(); var o2=$('bar').querySelector('[data-open="'+d.open+'"]'); if(o2) o2.focus({preventScroll:true}); }
-  else if(d.sort){ sortBy=d.sort; remember(); list(); saved(); var sb=$('v-'+view).querySelector('[data-sort="'+d.sort+'"]'); if(sb) sb.focus({preventScroll:true}); }
+  else if(d.more){ var m0=more[d.more]||30; more[d.more]=m0+30; list(); var mt=$('res').querySelector('[data-more="'+d.more+'"]'); if(mt) mt.focus({preventScroll:true}); } else if(d.sort){ sortBy=d.sort; remember(); list(); saved(); var sb=$('v-'+view).querySelector('[data-sort="'+d.sort+'"]'); if(sb) sb.focus({preventScroll:true}); }
   else if('only' in d){ var o=only; only=null; F=fresh(); apply(o); changed(); } else if('reset' in d){ only=null; F=fresh(); notes=[]; changed(); } else if(d.off){ notes=[]; only=null; drop(d.off,d.v); changed(); }
 });
 function keepFocus(s){ notes=[]; only=null; changed(); var b=$('v-'+(view||'home')).querySelector(s); if(b) b.focus({preventScroll:true}); }
@@ -513,7 +519,8 @@ document.addEventListener('submit',function(e){
 });
 
 if(window.MOCK) $('ft').textContent+=' 미리보기라 보낸 요청은 저장되지 않아요.';
-call('getData').then(function(r){
+call('getData',[true]).then(function(r){
+  if(r.rows) r.foods=r.rows.map(function(a){ var o={}; r.cols.forEach(function(c,i){o[c]=a[i]||'';}); return o; });
   D=r; D.foods.forEach(function(f){ f._use=split(f['용도']); f._menu=split(f['메뉴종류']); f._book=split(f['예약']); f._h=hours(f['영업시간']); f._b=hours(f['브레이크타임']); f._text=norm([f['식당명'],f['분류'],f['메뉴종류'],f['대표메뉴'],f['주소'],f['역']].join(' ')); });
   $('ld').hidden=true; changed(); if(GAS) setView(''); else route(cur()); if(view==='') setView('');
 }).catch(function(e){ $('ld').textContent=msg(e); $('ld').className='er'; });
